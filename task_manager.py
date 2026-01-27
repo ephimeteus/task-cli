@@ -53,6 +53,31 @@ def list_tasks():
         print(f"  [{status}] {task['id']}. {task['description']}")
     print()
 
+def complete_task(task_id):
+    """Mark a task as complete"""
+    tasks = load_tasks()
+    
+    try:
+        task_id = int(task_id)
+    except ValueError:
+        print("Error: Task ID must be a number")
+        sys.exit(1)
+    
+    # Find the task
+    task_found = False
+    for task in tasks:
+        if task["id"] == task_id:
+            task["completed"] = True
+            task_found = True
+            print(f"✓ Task completed: {task['description']}")
+            break
+    
+    if not task_found:
+        print(f"Error: Task with ID {task_id} not found")
+        sys.exit(1)
+    
+    save_tasks(tasks)
+
 def main():
     """Main entry point for the task manager"""
     if len(sys.argv) < 2:
@@ -71,7 +96,10 @@ def main():
     elif command == "list":
         list_tasks()
     elif command == "complete":
-        print("Complete functionality coming soon...")
+        if len(sys.argv) < 3:
+            print("Error: Please provide a task ID")
+            sys.exit(1)
+        complete_task(sys.argv[2])
     elif command == "delete":
         print("Delete functionality coming soon...")
     else:
