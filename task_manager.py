@@ -39,6 +39,20 @@ def add_task(description):
     
     print(f"✓ Task added: {description} (ID: {task['id']})")
 
+def list_tasks():
+    """List all tasks"""
+    tasks = load_tasks()
+    
+    if not tasks:
+        print("No tasks yet! Add one with: python task_manager.py add '<description>'")
+        return
+    
+    print("\n📋 Your Tasks:\n")
+    for task in tasks:
+        status = "✓" if task["completed"] else " "
+        print(f"  [{status}] {task['id']}. {task['description']}")
+    print()
+
 def main():
     """Main entry point for the task manager"""
     if len(sys.argv) < 2:
@@ -55,7 +69,7 @@ def main():
         description = " ".join(sys.argv[2:])
         add_task(description)
     elif command == "list":
-        print("List functionality coming soon...")
+        list_tasks()
     elif command == "complete":
         print("Complete functionality coming soon...")
     elif command == "delete":
