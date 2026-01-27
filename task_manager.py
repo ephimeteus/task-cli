@@ -4,6 +4,40 @@ Task Manager CLI - A simple command-line task manager
 """
 
 import sys
+import json
+import os
+from datetime import datetime
+
+TASKS_FILE = "tasks.json"
+
+def load_tasks():
+    """Load tasks from JSON file"""
+    if not os.path.exists(TASKS_FILE):
+        return []
+    
+    with open(TASKS_FILE, 'r') as f:
+        return json.load(f)
+
+def save_tasks(tasks):
+    """Save tasks to JSON file"""
+    with open(TASKS_FILE, 'w') as f:
+        json.dump(tasks, f, indent=2)
+
+def add_task(description):
+    """Add a new task"""
+    tasks = load_tasks()
+    
+    task = {
+        "id": len(tasks) + 1,
+        "description": description,
+        "completed": False,
+        "created_at": datetime.now().isoformat()
+    }
+    
+    tasks.append(task)
+    save_tasks(tasks)
+    
+    print(f"✓ Task added: {description} (ID: {task['id']})")
 
 def main():
     """Main entry point for the task manager"""
@@ -15,7 +49,11 @@ def main():
     command = sys.argv[1]
     
     if command == "add":
-        print("Add functionality coming soon...")
+        if len(sys.argv) < 3:
+            print("Error: Please provide a task description")
+            sys.exit(1)
+        description = " ".join(sys.argv[2:])
+        add_task(description)
     elif command == "list":
         print("List functionality coming soon...")
     elif command == "complete":
