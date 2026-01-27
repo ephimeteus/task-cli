@@ -78,6 +78,31 @@ def complete_task(task_id):
     
     save_tasks(tasks)
 
+def delete_task(task_id):
+    """Delete a task"""
+    tasks = load_tasks()
+    
+    try:
+        task_id = int(task_id)
+    except ValueError:
+        print("Error: Task ID must be a number")
+        sys.exit(1)
+    
+    # Find and remove the task
+    initial_count = len(tasks)
+    tasks = [task for task in tasks if task["id"] != task_id]
+    
+    if len(tasks) == initial_count:
+        print(f"Error: Task with ID {task_id} not found")
+        sys.exit(1)
+    
+    # Re-index remaining tasks
+    for i, task in enumerate(tasks, 1):
+        task["id"] = i
+    
+    save_tasks(tasks)
+    print(f"✓ Task {task_id} deleted")
+
 def main():
     """Main entry point for the task manager"""
     if len(sys.argv) < 2:
@@ -101,7 +126,10 @@ def main():
             sys.exit(1)
         complete_task(sys.argv[2])
     elif command == "delete":
-        print("Delete functionality coming soon...")
+        if len(sys.argv) < 3:
+            print("Error: Please provide a task ID")
+            sys.exit(1)
+        delete_task(sys.argv[2])
     else:
         print(f"Unknown command: {command}")
         sys.exit(1)
