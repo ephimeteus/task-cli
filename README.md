@@ -8,6 +8,8 @@ A simple command-line task manager built to demonstrate IA-aware development wor
 ✅ Mark tasks as complete
 ✅ Delete tasks
 ✅ Persistent storage (JSON)
+✅ Search tasks by keyword
+✅ Filter tasks by status
 
 ## Development Workflow
 This project follows an IA-aware Git workflow:
@@ -29,6 +31,15 @@ python task_manager.py complete 1
 
 # Delete a task (by ID)
 python task_manager.py delete 1
+
+# Search for tasks containing a keyword
+python task_manager.py search "groceries"
+
+# Filter completed tasks
+python task_manager.py filter completed
+
+# Filter pending tasks
+python task_manager.py filter pending
 ```
 
 ## Project Structure
