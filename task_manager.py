@@ -7,6 +7,7 @@ import sys
 import json
 import os
 from datetime import datetime
+from colorama import Fore, Style, init
 
 TASKS_FILE = "tasks.json"
 
@@ -37,20 +38,22 @@ def add_task(description):
     tasks.append(task)
     save_tasks(tasks)
     
-    print(f"✓ Task added: {description} (ID: {task['id']})")
+    print(f"{Fore.GREEN}✓ Task added: {description} (ID: {task['id']}){Style.RESET_ALL}")
 
 def list_tasks():
     """List all tasks"""
     tasks = load_tasks()
     
     if not tasks:
-        print("No tasks yet! Add one with: python task_manager.py add '<description>'")
+        print(f"{Fore.YELLOW}No tasks yet! Add one with: python task_manager.py add '<description>'{Style.RESET_ALL}")
         return
     
-    print("\n📋 Your Tasks:\n")
+    print(f"\n{Fore.BLUE}📋 Your Tasks:{Style.RESET_ALL}\n")
     for task in tasks:
-        status = "✓" if task["completed"] else " "
-        print(f"  [{status}] {task['id']}. {task['description']}")
+        if task["completed"]:
+            print(f"  {Fore.GREEN}[✓] {task['id']}. {task['description']}{Style.RESET_ALL}")
+        else:
+            print(f"  {Fore.YELLOW}[ ] {task['id']}. {task['description']}{Style.RESET_ALL}")
     print()
 
 def complete_task(task_id):
@@ -69,11 +72,11 @@ def complete_task(task_id):
         if task["id"] == task_id:
             task["completed"] = True
             task_found = True
-            print(f"✓ Task completed: {task['description']}")
+            print(f"{Fore.GREEN}✓ Task completed: {task['description']}{Style.RESET_ALL}")
             break
     
     if not task_found:
-        print(f"Error: Task with ID {task_id} not found")
+        print(f"{Fore.RED}Error: Task with ID {task_id} not found{Style.RESET_ALL}")
         sys.exit(1)
     
     save_tasks(tasks)
@@ -85,7 +88,7 @@ def delete_task(task_id):
     try:
         task_id = int(task_id)
     except ValueError:
-        print("Error: Task ID must be a number")
+        print(f"{Fore.RED}Error: Task ID must be a number{Style.RESET_ALL}")
         sys.exit(1)
     
     # Find and remove the task
@@ -93,7 +96,7 @@ def delete_task(task_id):
     tasks = [task for task in tasks if task["id"] != task_id]
     
     if len(tasks) == initial_count:
-        print(f"Error: Task with ID {task_id} not found")
+        print(f"{Fore.RED}Error: Task with ID {task_id} not found{Style.RESET_ALL}")
         sys.exit(1)
     
     # Re-index remaining tasks
@@ -101,7 +104,7 @@ def delete_task(task_id):
         task["id"] = i
     
     save_tasks(tasks)
-    print(f"✓ Task {task_id} deleted")
+    print(f"{Fore.GREEN}✓ Task {task_id} deleted{Style.RESET_ALL}")
 
 def main():
     """Main entry point for the task manager"""
